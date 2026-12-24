@@ -1,0 +1,72 @@
+<node>
+  <interface name="org.bee.Service">
+    <method name="Info">
+      <arg name="info" type="(ss)" direction="out"/>
+    </method>
+    <method name="Health">
+      <arg name="health" type="(sst)" direction="out"/>
+    </method>
+    <method name="SelfTest">
+      <arg name="results" type="a(sss)" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.bee.Store.Files">
+    <method name="List">
+      <arg name="collection" type="s" direction="in"/>
+      <arg name="filter" type="s" direction="in"/>
+      <arg name="files" type="a(stts)" direction="out"/>
+    </method>
+    <method name="Put">
+      <arg name="collection" type="s" direction="in"/>
+      <arg name="name" type="s" direction="in"/>
+      <arg name="fd" type="h" direction="in"/>
+      <arg name="overwrite" type="b" direction="in"/>
+      <arg name="stored_name" type="s" direction="out"/>
+      <arg name="size" type="t" direction="out"/>
+    </method>
+    <method name="Open">
+      <arg name="collection" type="s" direction="in"/>
+      <arg name="name" type="s" direction="in"/>
+      <arg name="fd" type="h" direction="out"/>
+    </method>
+    <method name="Delete">
+      <arg name="collection" type="s" direction="in"/>
+      <arg name="name" type="s" direction="in"/>
+    </method>
+    <signal name="Changed">
+      <arg name="collection" type="s"/>
+      <arg name="name" type="s"/>
+    </signal>
+  </interface>
+  <interface name="org.bee.Store.Data">
+    <method name="Get">
+      <arg name="collection" type="s" direction="in"/>
+      <arg name="key" type="s" direction="in"/>
+      <arg name="rev" type="t" direction="out"/>
+      <arg name="value" type="s" direction="out"/>
+    </method>
+    <method name="Put">
+      <arg name="collection" type="s" direction="in"/>
+      <arg name="key" type="s" direction="in"/>
+      <arg name="value" type="s" direction="in"/>
+      <arg name="if_rev" type="x" direction="in"/>
+      <arg name="rev" type="t" direction="out"/>
+    </method>
+    <method name="Delete">
+      <arg name="collection" type="s" direction="in"/>
+      <arg name="key" type="s" direction="in"/>
+      <arg name="if_rev" type="x" direction="in"/>
+    </method>
+    <method name="List">
+      <arg name="collection" type="s" direction="in"/>
+      <arg name="prefix" type="s" direction="in"/>
+      <arg name="limit" type="u" direction="in"/>
+      <arg name="after" type="s" direction="in"/>
+      <arg name="keys" type="a(st)" direction="out"/>
+    </method>
+    <signal name="Changed">
+      <arg name="collection" type="s"/>
+      <arg name="key" type="s"/>
+    </signal>
+  </interface>
+</node>

@@ -1,0 +1,33 @@
+<node>
+  <interface name="org.bee.Service">
+    <method name="Info">
+      <arg name="info" type="(ss)" direction="out"/>
+    </method>
+    <method name="Health">
+      <arg name="health" type="(sst)" direction="out"/>
+    </method>
+    <method name="SelfTest">
+      <arg name="results" type="a(sss)" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.bee.Health.Read">
+    <method name="Snapshot">
+      <arg name="overall" type="s" direction="out"/>
+      <arg name="checks" type="a(ssssdt)" direction="out"/>
+    </method>
+    <method name="Facts">
+      <arg name="os_version" type="s" direction="out"/>
+      <arg name="build" type="s" direction="out"/>
+      <arg name="hostname" type="s" direction="out"/>
+      <arg name="uptime_s" type="t" direction="out"/>
+    </method>
+    <method name="RunSelfTest">
+      <arg name="ids" type="as" direction="in"/>
+      <arg name="results" type="a(sss)" direction="out"/>
+    </method>
+    <signal name="CheckChanged">
+      <arg name="id" type="s"/>
+      <arg name="status" type="s"/>
+    </signal>
+  </interface>
+</node>

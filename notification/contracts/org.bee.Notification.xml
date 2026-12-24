@@ -1,0 +1,50 @@
+<node>
+  <interface name="org.bee.Service">
+    <method name="Info">
+      <arg name="info" type="(ss)" direction="out"/>
+    </method>
+    <method name="Health">
+      <arg name="health" type="(sst)" direction="out"/>
+    </method>
+    <method name="SelfTest">
+      <arg name="results" type="a(sss)" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.bee.Notification.Post">
+    <method name="Post">
+      <arg name="source" type="s" direction="in"/>
+      <arg name="priority" type="s" direction="in"/>
+      <arg name="title" type="s" direction="in"/>
+      <arg name="body" type="s" direction="in"/>
+      <arg name="options" type="a{sv}" direction="in"/>
+      <arg name="id" type="u" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.bee.Notification.Read">
+    <method name="Get">
+      <arg name="id" type="u" direction="in"/>
+      <arg name="item" type="(usssssbbbut)" direction="out"/>
+    </method>
+    <method name="List">
+      <arg name="filter" type="a{sv}" direction="in"/>
+      <arg name="items" type="a(usssssbbbut)" direction="out"/>
+    </method>
+    <signal name="Posted">
+      <arg name="id" type="u"/>
+    </signal>
+    <signal name="Updated">
+      <arg name="id" type="u"/>
+    </signal>
+  </interface>
+  <interface name="org.bee.Notification.Manage">
+    <method name="Acknowledge">
+      <arg name="id" type="u" direction="in"/>
+    </method>
+    <method name="Dismiss">
+      <arg name="id" type="u" direction="in"/>
+    </method>
+    <method name="Resolve">
+      <arg name="id" type="u" direction="in"/>
+    </method>
+  </interface>
+</node>

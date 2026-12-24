@@ -1,0 +1,27 @@
+<node>
+  <interface name="org.bee.Service">
+    <method name="Info">
+      <arg name="info" type="(ss)" direction="out"/>
+    </method>
+    <method name="Health">
+      <arg name="health" type="(sst)" direction="out"/>
+    </method>
+    <method name="SelfTest">
+      <arg name="results" type="a(sss)" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.bee.Backlight.Control">
+    <method name="SetBrightness">
+      <arg name="percent" type="y" direction="in"/>
+      <arg name="applied" type="y" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.bee.Backlight.Status">
+    <method name="GetBrightness">
+      <arg name="percent" type="y" direction="out"/>
+    </method>
+    <signal name="BrightnessChanged">
+      <arg name="percent" type="y"/>
+    </signal>
+  </interface>
+</node>

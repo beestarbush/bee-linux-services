@@ -1,0 +1,53 @@
+<node>
+  <interface name="org.bee.Service">
+    <method name="Info">
+      <arg name="info" type="(ss)" direction="out"/>
+    </method>
+    <method name="Health">
+      <arg name="health" type="(sst)" direction="out"/>
+    </method>
+    <method name="SelfTest">
+      <arg name="results" type="a(sss)" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.bee.Audio.Playback">
+    <method name="Play">
+      <arg name="source_fd" type="h" direction="in"/>
+      <arg name="options" type="a{sv}" direction="in"/>
+      <arg name="id" type="u" direction="out"/>
+    </method>
+    <method name="Preload">
+      <arg name="source_fd" type="h" direction="in"/>
+      <arg name="handle" type="u" direction="out"/>
+    </method>
+    <method name="PlayPreloaded">
+      <arg name="handle" type="u" direction="in"/>
+      <arg name="options" type="a{sv}" direction="in"/>
+      <arg name="id" type="u" direction="out"/>
+    </method>
+    <method name="Unload">
+      <arg name="handle" type="u" direction="in"/>
+    </method>
+    <method name="Stop">
+      <arg name="id" type="u" direction="in"/>
+      <arg name="stopped" type="u" direction="out"/>
+    </method>
+    <method name="GetPlayback">
+      <arg name="id" type="u" direction="in"/>
+      <arg name="state" type="s" direction="out"/>
+    </method>
+    <signal name="Finished">
+      <arg name="id" type="u"/>
+      <arg name="reason" type="s"/>
+    </signal>
+  </interface>
+  <interface name="org.bee.Audio.Control">
+    <method name="SetVolume">
+      <arg name="percent" type="y" direction="in"/>
+      <arg name="applied" type="y" direction="out"/>
+    </method>
+    <method name="GetVolume">
+      <arg name="percent" type="y" direction="out"/>
+    </method>
+  </interface>
+</node>

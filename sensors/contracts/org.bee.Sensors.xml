@@ -1,0 +1,32 @@
+<node>
+  <interface name="org.bee.Service">
+    <method name="Info">
+      <arg name="info" type="(ss)" direction="out"/>
+    </method>
+    <method name="Health">
+      <arg name="health" type="(sst)" direction="out"/>
+    </method>
+    <method name="SelfTest">
+      <arg name="results" type="a(sss)" direction="out"/>
+    </method>
+  </interface>
+  <interface name="org.bee.Sensors.Read">
+    <method name="Channels">
+      <arg name="channels" type="a(sss)" direction="out"/>
+    </method>
+    <method name="Read">
+      <arg name="name" type="s" direction="in"/>
+      <arg name="value" type="d" direction="out"/>
+      <arg name="unit" type="s" direction="out"/>
+      <arg name="quality" type="s" direction="out"/>
+      <arg name="last_success" type="t" direction="out"/>
+      <arg name="sample_id" type="t" direction="out"/>
+    </method>
+    <method name="Snapshot">
+      <arg name="readings" type="a(sdssst)" direction="out"/>
+    </method>
+    <signal name="Changed">
+      <arg name="name" type="s"/>
+    </signal>
+  </interface>
+</node>
